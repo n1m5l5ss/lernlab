@@ -70,6 +70,8 @@ Paste one card per line, for example a list copied from Quizlet or a document. C
 
 With Anki open and the AnkiConnect add-on installed, LernLab lists your Anki decks. Tick the ones you want and import them. A ticked deck brings its subdecks along. If LernLab can't reach Anki, the panel shows the steps to fix it. No add-on? Export the deck from Anki as `.apkg` and use the **File** tab.
 
+**Japanese cards.** Anki furigana such as `私[わたし]は 学生[がくせい]です。` is shown as small kana above the kanji wherever the sentence appears. A `Reading` field is shown beside the word, and a `SentenceReading` field (for example romaji) under the sentence, as small grey text. Import the deck again to fill these in on cards you already have: your progress is kept and no card is added twice.
+
 ### From the deck gallery
 
 On the Decks screen, choose **Deck gallery** to browse free decks made by the community. Search by name, language or topic. Every deck shows its licence next to its **Install** button. Installing a deck adds it like any other import, and installing it again later brings in its fixes and keeps your progress. LernLab goes online only while the gallery is open. To share your own deck, choose **Share your deck** and fill in the form.

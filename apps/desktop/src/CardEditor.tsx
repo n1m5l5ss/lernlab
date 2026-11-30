@@ -42,7 +42,7 @@ import {
   WORKED_STEPS_MIN,
   type WorkedStep,
 } from '@lernlab/core/worked';
-import { Media, Rich } from './rich';
+import { Media, Readings, Rich } from './rich';
 import { CaseFor } from './case-view';
 import { isTranslate } from '@lernlab/core/translate';
 import { CASE_MAX_LENGTH } from '@lernlab/core/cases';
@@ -590,6 +590,7 @@ function CardPreview({ preview, lang }: { preview: Preview | null; lang: string 
           <div className="ans">
             <Rich html={view.answer} />
           </div>
+          <Readings item={item} />
           {view.also.length > 0 && (
             <div className="small">{t('browse.editor.alsoAccepted', { answers: view.also.join(', ') })}</div>
           )}

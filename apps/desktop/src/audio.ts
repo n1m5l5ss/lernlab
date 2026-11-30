@@ -1,4 +1,5 @@
 // Game feel: tiny synthesised sound effects (no files, see sound-logic.ts), Anki audio playback and reading cards aloud.
+import { stripFurigana } from '@lernlab/core/furigana';
 import { mediaSrc } from './remote-media';
 import { SOUND, createSfx, type Tone } from './sound-logic';
 import { clampRate, localeFor, pickVoice, prefFor, type SpeechPref } from './voice-logic';
@@ -116,6 +117,7 @@ export function hear(
  * for that language it stays silent (never a voice in another language) and tells onNoVoice listeners.
  */
 export function say(text: string, rate = 0.95, lang = 'de', deckId?: number | null) {
+  text = stripFurigana(text);
   const s = synth();
   if (!s || !text) return;
   const pref = prefFor(prefs, deckId);

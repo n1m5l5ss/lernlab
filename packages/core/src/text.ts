@@ -1,6 +1,7 @@
 // Text helpers shared by server (exercise generation) and client (instant answer checking).
 import type { Line } from './teacher';
 import { hasMath, mathKey } from './math';
+import { stripFurigana } from './furigana';
 
 export const ARTICLES = ['der', 'die', 'das'] as const;
 export type Article = (typeof ARTICLES)[number];
@@ -58,9 +59,9 @@ export function stripHtml(html: string): string {
   let text = html;
   for (let prev = ''; prev !== text;) {
     prev = text;
-    text = dropTags(dropCode(text));
+    text = dropTags(dropCode(text.replace(/<(rt|rp)>[^<]*<\/\1>/gi, ''))); // ruby readings are not text
   }
-  return text
+  return stripFurigana(text)
     .replace(/&nbsp;/g, ' ')
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
