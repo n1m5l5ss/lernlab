@@ -96,6 +96,11 @@ Features from the review of learning-science research (see [learning-science ide
 
 - **Japanese readings:** Anki-style furigana shown as ruby text above the kanji; a word's reading and a sentence's romaji kept by the `.apkg` and live Anki imports and shown on the card; a new CSV column `example_reading` (#251).
 
+## Done (1.3.1, November 2026)
+
+- **Check for updates by hand:** Settings → Check for updates (and Help → Check for Updates…) looks right away, shows the new version and what's in it, and asks before downloading and before restarting. The daily automatic check is unchanged (#257).
+- **Furigana in fill-the-gap cards:** the gap screen and the card editor preview keep the readings above the kanji (#251 follow-up).
+
 ## Next (1.x)
 
 Each item is a GitHub issue; finished ones ship in the next minor release.

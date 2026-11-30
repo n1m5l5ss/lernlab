@@ -81,9 +81,11 @@ The landing page lives in `apps/site`: plain HTML and CSS in `public/`, and a sm
 ## Auto-update
 
 - The app looks for a new version 30 s after it starts, and then at most once a day (`apps/desktop/electron/updates.ts`). It reads `latest*.yml` from the newest GitHub Release, downloads in the background and installs on the next restart. Home shows a quiet "Restart now" note, never a session.
-- Before installing, the data process copies the database to `backups/`.
+- **Check now** (Settings → Check for updates, or Help → Check for Updates…) looks right away, whatever the settings and the once-a-day limit. It never downloads by itself: it shows the version and asks **Download**, shows the progress, then asks **Restart now** (or installs on the next quit). The flow is `apps/desktop/electron/update-controller.ts`, tested with a fake updater. The window can only ask the main process to check, download or install; it never passes a URL, a version or a file.
+- Before installing, the data process copies the database to `backups/` (when the download finishes, and again right before **Restart now**; if that backup fails, LernLab doesn't restart).
+- Downloads are checked against the `sha512` in `latest*.yml` by electron-updater. Builds are unsigned, so there is no publisher-signature check (see [CODE_SIGNING.md](CODE_SIGNING.md)).
 - **Settings:** "Update automatically" (on by default) and "Get beta updates" (off). Every build publishes `latest*.yml` (`detectUpdateChannel` is off), and beta testers take the newest release including pre-releases. Turning beta off never downgrades: the app waits for the next stable release.
-- **Platforms:** Windows (NSIS) and Linux (AppImage, deb) update themselves. The Mac app doesn't: electron-updater only installs updates into an app signed with a paid Apple Developer ID, which LernLab doesn't have ([CODE_SIGNING.md](CODE_SIGNING.md#macos-unsigned-by-choice)), so the Mac build never checks for updates and Mac users download each new version from the website.
+- **Platforms:** Windows (NSIS) and Linux (AppImage, deb) update themselves. The Mac app doesn't: electron-updater only installs updates into an app signed with a paid Apple Developer ID, which LernLab doesn't have ([CODE_SIGNING.md](CODE_SIGNING.md#macos-unsigned-by-choice)), so the Mac build never checks for updates and Mac users download each new version from the website (Settings → Check for updates links to the newest release).
 
 ## Version numbers (SemVer)
 

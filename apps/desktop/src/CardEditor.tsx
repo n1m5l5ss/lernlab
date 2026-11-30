@@ -701,7 +701,9 @@ function CardPreview({ preview, lang }: { preview: Preview | null; lang: string 
           <div className="blocktitle">{t('ex.cloze.title')}</div>
           {media}
           <div className="cloze">
-            {view.before} <span className="editor-gap">…</span> {view.after}
+            {view.beforeHtml !== undefined ? <Rich html={view.beforeHtml} /> : view.before}{' '}
+            <span className="editor-gap">…</span>{' '}
+            {view.afterHtml !== undefined ? <Rich html={view.afterHtml} /> : view.after}
           </div>
           <div className="small muted">{t('ex.typed.hint', { hint: view.hint })}</div>
         </>

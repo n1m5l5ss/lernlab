@@ -25,7 +25,7 @@ import { formatDate, setLanguage } from './i18n';
 import { applyTheme } from './theme';
 import { applyDisplay } from './display';
 import { allowRemoteMedia } from './remote-media';
-import { hashFor, isStartHash, mayStartFromShortcut, routeFromHash, type Route } from './routes';
+import { UPDATES_HASH, hashFor, isStartHash, mayStartFromShortcut, routeFromHash, type Route } from './routes';
 import { markOnce, MARKS } from './perf';
 import { Together, type TogetherPlans } from './Together';
 
@@ -129,6 +129,11 @@ export function App() {
         history.replaceState(null, '', hashFor('home'));
         setRoute('home');
         start('standard');
+        return;
+      }
+      // Help → Check for Updates… never throws away a session, an exam or a teach-back either.
+      if (location.hash === UPDATES_HASH && !mayStartFromShortcut(now.current.open, null)) {
+        history.replaceState(null, '', hashFor(now.current.route));
         return;
       }
       setRoute(routeFromHash(location.hash));
