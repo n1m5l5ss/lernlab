@@ -159,16 +159,33 @@ export function replaceClozes(text: string, to: (c: ClozeMatch) => string = (c) 
 
 const reveal = (text: string) => replaceClozes(text);
 
-/** Anki/LernLab cloze syntax: {{c1::answer}} or {{c1::answer::hint}}. Returns the first cloze as a gap. */
-export function parseCloze(text: string): { before: string; answer: string; hint: string; after: string } | null {
+/** Only the reading markup (ruby, rt, rp) of a card's HTML; every other tag is dropped. */
+const keepRuby = (html: string) => html.replace(/<(?!\/?(?:ruby|rt|rp)\b)[^>]*>/gi, '');
+
+/**
+ * Anki/LernLab cloze syntax: {{c1::answer}} or {{c1::answer::hint}}. Returns the first cloze as a gap.
+ * before/after are plain text; when the card has furigana, beforeHtml/afterHtml also keep it as ruby markup.
+ */
+export function parseCloze(text: string): {
+  before: string;
+  answer: string;
+  hint: string;
+  after: string;
+  beforeHtml?: string;
+  afterHtml?: string;
+} | null {
   const first = clozes(text).next();
   if (first.done) return null;
   const m = first.value;
+  const beforeRaw = reveal(text.slice(0, m.start));
+  const afterRaw = reveal(text.slice(m.end));
+  const ruby = /<ruby>/i.test(beforeRaw + afterRaw);
   return {
-    before: stripHtml(reveal(text.slice(0, m.start))),
+    before: stripHtml(beforeRaw),
     answer: stripHtml(m.answer),
     hint: m.hint ? stripHtml(m.hint) : '',
-    after: stripHtml(reveal(text.slice(m.end))),
+    after: stripHtml(afterRaw),
+    ...(ruby && { beforeHtml: keepRuby(beforeRaw), afterHtml: keepRuby(afterRaw) }),
   };
 }
 

@@ -306,6 +306,7 @@ export function cloze(item: Item): Exercise | null {
       itemId: item.id,
       before: c.before,
       after: c.after,
+      ...(c.beforeHtml !== undefined && { beforeHtml: c.beforeHtml, afterHtml: c.afterHtml }),
       accepted: acceptedAnswers(c.answer),
       translation: backText(item),
       hint: c.hint || `${c.answer[0]}…`,

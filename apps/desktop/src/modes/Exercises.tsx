@@ -1017,7 +1017,8 @@ export function Cloze({ ex, ctx, onNext }: P<Extract<Exercise, { type: 'cloze' }
             </>
           ) : (
             <div className="cloze">
-              {ex.before} {input} {ex.after}
+              {ex.beforeHtml !== undefined ? <Rich html={ex.beforeHtml} /> : ex.before} {input}{' '}
+              {ex.afterHtml !== undefined ? <Rich html={ex.afterHtml} /> : ex.after}
             </div>
           )}
           {ex.translation && ex.codeLang === undefined && (

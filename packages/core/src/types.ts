@@ -140,6 +140,9 @@ export type Exercise =
       itemId: number;
       before: string;
       after: string;
+      /** Furigana cards: before/after with their ruby markup, for display (the plain text stays for checking). */
+      beforeHtml?: string;
+      afterHtml?: string;
       accepted: string[];
       translation: string;
       hint: string;
