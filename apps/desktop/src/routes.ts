@@ -10,6 +10,9 @@ export function routeFromHash(hash: string): Route {
 
 export const hashFor = (route: Route) => (route === 'home' ? '#/' : `#/${route}`);
 
+/** Help → Check for Updates… opens Settings → Updates and looks right away (UpdatePanel.tsx). */
+export const UPDATES_HASH = '#/settings/updates';
+
 /** `#start` (desktop shortcut, menu) opens straight into a session. */
 export const isStartHash = (hash: string) => hash.replace(/[#/]/g, '') === 'start';
 
