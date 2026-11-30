@@ -92,6 +92,10 @@ Features from the review of learning-science research (see [learning-science ide
   - **"Learn how to learn":** your own recall after time away on Progress, a short explainer of the methods and a sample deck about studying (#215). The 10-minute cram-versus-space experiment is not built.
 - **AI assistant:** it can suggest question variants, corrections, key points, prerequisites, a mnemonic and key terms for cards you already have; each suggestion waits for you in AI requests.
 
+## Done (1.3, November 2026)
+
+- **Japanese readings:** Anki-style furigana shown as ruby text above the kanji; a word's reading and a sentence's romaji kept by the `.apkg` and live Anki imports and shown on the card; a new CSV column `example_reading` (#251).
+
 ## Next (1.x)
 
 Each item is a GitHub issue; finished ones ship in the next minor release.
