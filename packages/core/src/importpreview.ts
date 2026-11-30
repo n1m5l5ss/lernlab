@@ -34,6 +34,7 @@ export const MAPPABLE_FIELDS = {
   group: 'lesson',
   rank: 'rank',
   reading: 'reading',
+  exampleReading: 'example_reading',
   sourceId: 'id',
   type: 'type',
   choices: 'choices',

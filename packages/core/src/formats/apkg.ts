@@ -56,7 +56,7 @@ function mediaNamesFromProto(buf: Uint8Array): string[] {
   return names;
 }
 
-const FIELD_MAP: [keyof NormalizedCard | 'reading', RegExp][] = [
+const FIELD_MAP: [keyof NormalizedCard | 'reading' | 'exampleReading', RegExp][] = [
   ['front', /^(target|front|word|term|expression|question|text|vocab|kanji|vocabulary)$/i],
   ['back', /^(meaning|back|definition|answer|translation|english|glossary)$/i],
   ['example', /^(sentence|example|example sentence|context)$/i],
@@ -64,6 +64,7 @@ const FIELD_MAP: [keyof NormalizedCard | 'reading', RegExp][] = [
   ['explanation', /^(grammar|explanation|rule)$/i],
   ['notes', /^(notes?|extra|hint|back extra)$/i],
   ['mnemonic', /^(mnemonics?|memory aid)$/i],
+  ['exampleReading', /^(sentence ?reading|example ?reading|sentence ?romaji|example ?romaji)$/i],
   ['reading', /^(reading|furigana|pronunciation|romaji|ipa)$/i],
   ['rank', /^(rank|frequency|freq)$/i],
   ['category', /^(category|gender)$/i],
@@ -206,9 +207,9 @@ export function readApkg(buf: Uint8Array): ApkgResult {
           .trim();
         if (!raw) return;
         const hit = FIELD_MAP.find(([, re]) => re.test(name.trim()));
-        if (hit && !card[hit[0]] && hit[0] !== 'reading')
+        if (hit?.[0] === 'reading' || hit?.[0] === 'exampleReading') card.extra[hit[0]] = stripHtml(raw);
+        else if (hit && !card[hit[0]])
           (card as Record<string, unknown>)[hit[0]] = hit[0] === 'rank' ? Number(stripHtml(raw)) || undefined : raw;
-        else if (hit?.[0] === 'reading') card.extra.reading = stripHtml(raw);
         else card.extra[name] = raw;
       });
       // Fall back to the first two non-empty fields.

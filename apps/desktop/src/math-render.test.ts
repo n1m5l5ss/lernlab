@@ -56,3 +56,13 @@ test('KaTeX fonts and styles are bundled, never loaded from the network', () => 
   const css = readFileSync(createRequire(import.meta.url).resolve('katex/dist/katex.min.css'), 'utf8');
   assert.doesNotMatch(css, /url\(["']?https?:/);
 });
+
+test('furigana is shown as ruby; other brackets, sound tags and attributes are not', () => {
+  assert.equal(
+    renderCardHtml('私[わたし]は 学生[がくせい]です。'),
+    '<ruby>私<rt>わたし</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby>です。',
+  );
+  assert.equal(renderCardHtml('[sound:a.mp3] 犬[いぬ]'), '[sound:a.mp3]<ruby>犬<rt>いぬ</rt></ruby>');
+  assert.equal(renderCardHtml('<ruby onclick=x>字<rt style=y>じ</rt></ruby>'), '<ruby>字<rt>じ</rt></ruby>');
+  assert.equal(renderCardHtml('a [b] \\(x[y]\\)').startsWith('a [b] <span class="katex">'), true);
+});

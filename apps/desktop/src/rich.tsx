@@ -8,9 +8,33 @@ import { OccludedImage } from './occlusion';
 import { BlockedMedia, mediaSrc } from './remote-media-view';
 import { GraphFor } from './graph-view';
 
-export function Rich({ html, className }: { html: string; className?: string }) {
+export function Rich({ html, className, lang }: { html: string; className?: string; lang?: string }) {
   const __html = useMemo(() => renderCardHtml(html), [html]);
-  return <span className={className} dangerouslySetInnerHTML={{ __html }} />;
+  return <span className={className} lang={lang} dangerouslySetInnerHTML={{ __html }} />;
+}
+
+/** A word's reading or a sentence's romaji (extra.reading, extra.exampleReading): small, muted, plain text. */
+export function Reading({ item, field }: { item: Item; field: 'reading' | 'exampleReading' }) {
+  const text = item.extra?.[field];
+  if (!text) return null;
+  // Kana is read as the deck's language; Latin letters (romaji) as its Latin spelling.
+  const lang = item.lang ? (/^[ -\u024f]+$/.test(text) ? `${item.lang}-Latn` : item.lang) : undefined;
+  return (
+    <span className={`reading muted small ${field}`} lang={lang}>
+      {text}
+    </span>
+  );
+}
+
+/** Both readings on their own lines, for the answer side and the card preview. */
+export function Readings({ item }: { item: Item }) {
+  if (!item.extra?.reading && !item.extra?.exampleReading) return null;
+  return (
+    <div className="readings">
+      <Reading item={item} field="reading" />
+      <Reading item={item} field="exampleReading" />
+    </div>
+  );
 }
 
 export function Media({ item, size = 'md' }: { item: Item; size?: 'sm' | 'md' | 'lg' }) {
