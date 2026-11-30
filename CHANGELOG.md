@@ -2,6 +2,18 @@
 
 All notable changes to LernLab are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/). New entries are added automatically by release-please from pull-request titles. See [docs/RELEASING.md](docs/RELEASING.md).
 
+## [1.3.1](https://github.com/n1m5l5ss/lernlab/compare/v1.3.0...v1.3.1) (2026-11-30)
+
+
+### Added
+
+* check for updates by hand from Settings ([#257](https://github.com/n1m5l5ss/lernlab/issues/257)) ([7a7f956](https://github.com/n1m5l5ss/lernlab/commit/7a7f9560e0b32347714840dd911403641ac57e54))
+
+
+### Fixed
+
+* show furigana in fill-the-gap cards ([#259](https://github.com/n1m5l5ss/lernlab/issues/259)) ([362abd7](https://github.com/n1m5l5ss/lernlab/commit/362abd70c0ed448d46abbd0287dcb24a787db75b))
+
 ## [1.3.0](https://github.com/n1m5l5ss/lernlab/compare/v1.2.0...v1.3.0) (2026-11-30)
 
 
