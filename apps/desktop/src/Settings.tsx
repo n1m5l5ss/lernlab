@@ -13,6 +13,7 @@ import { cleanMorningTime, cleanReminderTime } from '@lernlab/core/reminder';
 import { ASSISTANT_GUIDE_URL, LIBRARIES, LICENSE_URL, ONLINE_CASES, REPO_URL } from './about';
 import { clientConfig } from './assistant-logic';
 import { DataControls } from './DataControls';
+import { UpdatePanel } from './UpdatePanel';
 import { allowRemoteMedia } from './remote-media';
 import { Button, Card, Input, SegmentedControl, Select } from './components';
 import { PlanFields } from './StudyPlan';
@@ -421,7 +422,8 @@ export function Settings({ state, onSaved }: { state: AppState; onSaved: () => v
         </a>
       </Section>
 
-      <Section id="privacy" title={t('settings.section.privacy')}>
+      <Section id="updates" title={t('settings.section.updates')}>
+        <UpdatePanel version={info?.version} />
         <Row id="set-updates" label={t('settings.autoUpdate')} hint={t('settings.autoUpdateHint')}>
           <input
             id="set-updates"
@@ -431,8 +433,11 @@ export function Settings({ state, onSaved }: { state: AppState; onSaved: () => v
           />
         </Row>
         <Row id="set-beta" label={t('settings.betaUpdates')} hint={t('settings.betaUpdatesHint')}>
-          {check('betaUpdates', 'set-beta', s.autoUpdate === false)}
+          {check('betaUpdates', 'set-beta')}
         </Row>
+      </Section>
+
+      <Section id="privacy" title={t('settings.section.privacy')}>
         <Row id="set-remote-media" label={t('settings.remoteMedia.label')} hint={t('settings.remoteMedia.hint')}>
           <input
             id="set-remote-media"

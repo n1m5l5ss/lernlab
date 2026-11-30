@@ -197,13 +197,40 @@
     "autoUpdateHint": "Looks for a new version once a day and installs it when you restart. Your data is backed up first.",
     "betaUpdates": "Get beta updates",
     "betaUpdatesHint": "Try new features early. Betas can have bugs.",
+    "updates": {
+      "youHave": "You have LernLab {{version}}.",
+      "never": "LernLab hasn't looked for a new version yet.",
+      "lastCheck": "Last checked {{date}}.",
+      "check": "Check now",
+      "retry": "Try again",
+      "checking": "Looking for a new version…",
+      "current": "You have the newest version.",
+      "available": "LernLab {{version}} is available.",
+      "availableAsk": "Download it now? Nothing changes until you restart, and your decks and progress stay as they are.",
+      "download": "Download",
+      "downloading": "Downloading LernLab {{version}}…",
+      "progress": "Download progress",
+      "ready": "LernLab {{version}} is downloaded and ready to install.",
+      "readyAsk": "Restart now to install it, or keep going: it installs the next time you close LernLab. Your data is backed up first.",
+      "error": {
+        "check": "LernLab couldn't look for updates. Check your internet connection and try again.",
+        "download": "The download didn't finish. Nothing was changed. Try again.",
+        "install": "LernLab couldn't back up your data, so it didn't restart. Try again, or install later by closing LernLab."
+      },
+      "unsupported": {
+        "mac": "On a Mac, LernLab can't install updates by itself yet. Download the newest version from the website.",
+        "dev": "Updates work in the installed app."
+      },
+      "getNewest": "Get the newest version"
+    },
     "section": {
       "look": "Language and display",
       "study": "Studying",
       "reminders": "Reminders",
       "plan": "Study plan",
       "data": "Your data",
-      "privacy": "Updates and privacy",
+      "updates": "Check for updates",
+      "privacy": "Privacy",
       "assistant": "AI assistant",
       "about": "About",
       "people": "People on this computer"
