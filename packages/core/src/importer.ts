@@ -341,15 +341,20 @@ export async function importFromAnki(
   if (!notes.length) throw new UserError('anki_deck_empty', 'This Anki deck has no notes', { deck: source });
   const deckOf = await anki.cardDecks(notes.map((n) => n.cards[0]).filter(Boolean));
   const fieldMapped = notes.map((n) => {
+    // Field names are matched as written first, then without regard to case ("reading", "Reading").
     const f = (...names: string[]) => {
-      for (const x of names) if (n.fields[x]) return n.fields[x].value ?? '';
+      for (const x of names) {
+        const key = n.fields[x] ? x : Object.keys(n.fields).find((k) => k.toLowerCase() === x.toLowerCase());
+        if (key && n.fields[key]) return n.fields[key].value ?? '';
+      }
       return '';
     };
     const order = Object.entries(n.fields)
       .sort((a, b) => a[1].order - b[1].order)
       .map(([, v]) => v.value);
     const all = order.join(' ');
-    const reading = f('Reading');
+    const reading = stripHtml(f('Reading')).trim();
+    const exampleReading = stripHtml(f('SentenceReading', 'ExampleReading')).trim();
     return {
       sourceId: n.noteId,
       front: (f('Target', 'Front', 'Word', 'Expression', 'Text') || order[0] || '').replace(/\[sound:[^\]]+\]/g, ''),
@@ -364,7 +369,10 @@ export async function importFromAnki(
       subdeck: deckOf[n.noteId] ?? source,
       group: n.tags.find((t) => /^G\d+$/.test(t)),
       rank: parseInt(stripHtml(f('Rank')), 10) || 0,
-      extra: reading ? { reading } : undefined,
+      extra:
+        reading || exampleReading
+          ? { ...(reading && { reading }), ...(exampleReading && { exampleReading }) }
+          : undefined,
     } as NormalizedCard;
   });
 

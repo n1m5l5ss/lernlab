@@ -156,7 +156,7 @@
       "type": "number"
     },
     "extra": {
-      "description": "Any other fields, as an object of strings, e.g. {\"reading\": \"...\"}.",
+      "description": "Any other fields, as an object of strings, e.g. {\"reading\": \"...\"}. Known keys: reading (the front's reading, shown beside it) and exampleReading (the example sentence's reading or romaji, shown under it).",
       "type": "object",
       "additionalProperties": { "type": "string" }
     }

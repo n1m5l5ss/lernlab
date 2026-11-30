@@ -22,6 +22,7 @@ export const MAPPABLE: MappableField[] = [
   'group',
   'rank',
   'reading',
+  'exampleReading',
   'sourceId',
   'type',
   'choices',

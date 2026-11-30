@@ -68,6 +68,21 @@ input {
 .small {
   font-size: var(--text-caption);
 }
+/* Readings and romaji (Japanese cards): quiet secondary text, in the muted token for both themes. */
+.reading {
+  display: inline-block;
+  overflow-wrap: anywhere;
+}
+.readings {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+}
+ruby > rt {
+  font-size: 0.5em;
+  color: var(--muted);
+}
 .center {
   text-align: center;
 }
