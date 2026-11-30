@@ -2,6 +2,13 @@
 
 All notable changes to LernLab are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/). New entries are added automatically by release-please from pull-request titles. See [docs/RELEASING.md](docs/RELEASING.md).
 
+## [1.3.0](https://github.com/n1m5l5ss/lernlab/compare/v1.2.0...v1.3.0) (2026-11-30)
+
+
+### Added
+
+* show furigana and romaji on Japanese cards ([#251](https://github.com/n1m5l5ss/lernlab/issues/251)) ([0a86b59](https://github.com/n1m5l5ss/lernlab/commit/0a86b59659a0f36e579c2804eb35cef77214f7f6))
+
 ## [1.2.0](https://github.com/n1m5l5ss/lernlab/compare/v1.1.1...v1.2.0) (2026-11-24)
 
 
