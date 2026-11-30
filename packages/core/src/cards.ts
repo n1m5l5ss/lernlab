@@ -159,16 +159,54 @@ export function replaceClozes(text: string, to: (c: ClozeMatch) => string = (c) 
 
 const reveal = (text: string) => replaceClozes(text);
 
-/** Anki/LernLab cloze syntax: {{c1::answer}} or {{c1::answer::hint}}. Returns the first cloze as a gap. */
-export function parseCloze(text: string): { before: string; answer: string; hint: string; after: string } | null {
+const RUBY_TAG = /<(\/?)(ruby|rt|rp)\b[^>]*>/gi;
+/** Text between reading tags: every tag removed (until none is left), then any stray < or > escaped. */
+function textOnly(html: string): string {
+  let text = html;
+  for (let prev = ''; prev !== text;) {
+    prev = text;
+    text = text.replace(/<[^>]*>/g, '');
+  }
+  return text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+/**
+ * Only the reading markup of a card's HTML, as bare <ruby>, <rt> and <rp> tags (attributes dropped); every
+ * other tag is removed. Decks are untrusted, so nothing else can get through (the screen sanitises again).
+ */
+function keepRuby(html: string): string {
+  let out = '';
+  let last = 0;
+  for (const m of html.matchAll(RUBY_TAG)) {
+    out += textOnly(html.slice(last, m.index)) + `<${m[1]}${m[2]!.toLowerCase()}>`;
+    last = m.index + m[0].length;
+  }
+  return out + textOnly(html.slice(last));
+}
+
+/**
+ * Anki/LernLab cloze syntax: {{c1::answer}} or {{c1::answer::hint}}. Returns the first cloze as a gap.
+ * before/after are plain text; when the card has furigana, beforeHtml/afterHtml also keep it as ruby markup.
+ */
+export function parseCloze(text: string): {
+  before: string;
+  answer: string;
+  hint: string;
+  after: string;
+  beforeHtml?: string;
+  afterHtml?: string;
+} | null {
   const first = clozes(text).next();
   if (first.done) return null;
   const m = first.value;
+  const beforeRaw = reveal(text.slice(0, m.start));
+  const afterRaw = reveal(text.slice(m.end));
+  const ruby = /<ruby>/i.test(beforeRaw + afterRaw);
   return {
-    before: stripHtml(reveal(text.slice(0, m.start))),
+    before: stripHtml(beforeRaw),
     answer: stripHtml(m.answer),
     hint: m.hint ? stripHtml(m.hint) : '',
-    after: stripHtml(reveal(text.slice(m.end))),
+    after: stripHtml(afterRaw),
+    ...(ruby && { beforeHtml: keepRuby(beforeRaw), afterHtml: keepRuby(afterRaw) }),
   };
 }
 

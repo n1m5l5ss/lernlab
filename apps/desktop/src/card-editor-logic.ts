@@ -232,7 +232,16 @@ export type PreviewView =
   | { type: 'explain'; prompt: string; answer: string; points: string[] }
   /** A worked example: the problem, then every step (safe HTML; label '' for none) and the answer. */
   | { type: 'worked'; prompt: string; answer: string; steps: WorkedStep[] }
-  | { type: 'cloze'; before: string; after: string; answer: string; hint: string; extra: string }
+  | {
+      type: 'cloze';
+      before: string;
+      after: string;
+      beforeHtml?: string;
+      afterHtml?: string;
+      answer: string;
+      hint: string;
+      extra: string;
+    }
   | { type: 'mcq'; stem: string; choices: string[]; correct: number[] }
   | { type: 'order'; prompt: string; steps: string[] }
   | { type: 'code'; prompt: string; task: CodeTask }
@@ -274,7 +283,15 @@ export function previewOf(
     const ex = item.kind === 'cloze' ? cloze(item) : null;
     if (ex?.type !== 'cloze') return out({ type: 'problem', problem: 'noGap' });
     const answer = ex.accepted[0] ?? '';
-    return out({ type: 'cloze', before: ex.before, after: ex.after, answer, hint: ex.hint, extra: ex.translation });
+    return out({
+      type: 'cloze',
+      before: ex.before,
+      after: ex.after,
+      ...(ex.beforeHtml !== undefined && { beforeHtml: ex.beforeHtml, afterHtml: ex.afterHtml }),
+      answer,
+      hint: ex.hint,
+      extra: ex.translation,
+    });
   }
   if (f.type === 'myth') return out({ type: 'myth', prompt: item.target, answer: markAnswer(item, item.meaning) });
   if (f.type === 'explain') {
