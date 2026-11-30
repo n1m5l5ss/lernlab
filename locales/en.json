@@ -508,6 +508,7 @@
         "group": "Lesson",
         "rank": "Order",
         "reading": "Reading",
+        "exampleReading": "Sentence reading",
         "sourceId": "Card id",
         "type": "Card type",
         "choices": "Choices",

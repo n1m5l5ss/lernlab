@@ -5,6 +5,7 @@ import { getDb, getMeta, tx, type DB } from './db';
 import { gradeFor, dayKey } from './game';
 import { FORMAT_LEVEL, RECALL_FORMATS, type Attempt, type Item } from './types';
 import { qa } from './cards';
+import { stripFurigana } from './furigana';
 import { DEFAULT_MORNING_TIME, DEFAULT_REMINDER_TIME } from './reminder';
 import { DEFAULT_PLAN_MINUTES } from './studyplan';
 import { withOcclusionBoxes } from './occlusion';
@@ -231,7 +232,7 @@ export function rowToItem(row: Row): Item {
     word: r.word,
     meaning: r.meaning,
     sentenceHtml: r.sentence_html,
-    sentence: r.sentence,
+    sentence: stripFurigana(r.sentence), // cards stored before furigana was read still hold the brackets
     sentenceMeaning: r.sentence_meaning,
     grammar: r.grammar,
     notes: r.notes,

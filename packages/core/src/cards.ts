@@ -196,6 +196,9 @@ export const SAFE_TAGS = [
   'ul',
   'ol',
   'li',
+  'ruby',
+  'rt',
+  'rp',
 ] as const;
 const ALLOWED = new Set<string>(SAFE_TAGS);
 const BARE_TAG = new RegExp(`<(?!/?(?:${SAFE_TAGS.join('|')})>)`, 'gi');

@@ -76,6 +76,7 @@ const COLUMNS: Record<string, string[]> = {
   group: ['lesson', 'unit'],
   rank: ['rank', 'frequency', 'order', '#'],
   reading: ['reading', 'pronunciation', 'furigana', 'romanization', 'ipa'],
+  exampleReading: ['example_reading', 'example reading', 'sentence_reading', 'sentence reading', 'sentencereading'],
   sourceId: ['id', 'guid'],
   type: ['type', 'card type', 'kind'],
   choices: ['choices', 'options'],
@@ -149,6 +150,7 @@ export function csvToCards(text: string): {
   // A row with a back but no front is kept, so the import report can name it; a row with neither is not a card.
   const all = body.map((r) => {
     const reading = get(r, 'reading');
+    const exampleReading = get(r, 'exampleReading');
     return {
       sourceId: get(r, 'sourceId') || undefined,
       front: get(r, 'front'),
@@ -166,7 +168,10 @@ export function csvToCards(text: string): {
       subdeck: get(r, 'subdeck') || undefined,
       group: get(r, 'group') || undefined,
       rank: Number(get(r, 'rank')) || undefined,
-      extra: reading ? { reading } : undefined,
+      extra:
+        reading || exampleReading
+          ? { ...(reading && { reading }), ...(exampleReading && { exampleReading }) }
+          : undefined,
       type: get(r, 'type') || undefined,
       choices: get(r, 'choices') || undefined,
       correct: get(r, 'correct') || undefined,
@@ -233,6 +238,7 @@ const CSV_COLUMNS: [string, (c: NormalizedCard) => string | number | undefined][
   ['lesson', (c) => c.group],
   ['rank', (c) => c.rank],
   ['reading', (c) => c.extra?.reading],
+  ['example_reading', (c) => c.extra?.exampleReading],
   ['id', (c) => c.sourceId],
 ];
 

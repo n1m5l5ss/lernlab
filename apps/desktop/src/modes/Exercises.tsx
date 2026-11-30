@@ -8,7 +8,7 @@ import { GAP } from '@lernlab/core/code';
 import { replaceClozes } from '@lernlab/core/cards';
 import { hear, playMedia, say, recognizer, sfx } from '../audio';
 import { QuestionTimer, useKeys, type Ctx } from '../ctx';
-import { Media, Rich } from '../rich';
+import { Media, Reading, Readings, Rich } from '../rich';
 import { markDiff } from '../diff';
 import { textPx } from '../display';
 import { ConfidenceRow, Feedback, LevelTag, Misconception, type ConfidencePick } from '../components';
@@ -191,14 +191,17 @@ export function Intro({ ex, ctx, onNext }: P<Extract<Exercise, { type: 'intro' }
       <div className="blocktitle">{t('ex.intro.title')}</div>
       <Media item={item} size="lg" />
       <div className="word" style={{ fontSize: item.target.length > 40 ? textPx(28) : undefined }}>
-        <Article item={item} />
+        <Article item={item} /> <Reading item={item} field="reading" />
       </div>
       <div className="prompt" style={{ fontSize: textPx(22), margin: '6px 0 16px' }}>
         <Rich html={markAnswer(item, item.meaning)} />
       </div>
       {item.sentence && (
         <div style={{ fontSize: textPx(20) }}>
-          <Rich html={item.sentenceHtml} className="sentence" />
+          <Rich html={item.sentenceHtml} className="sentence" lang={item.lang ?? undefined} />
+          <div>
+            <Reading item={item} field="exampleReading" />
+          </div>
         </div>
       )}
       {item.sentenceMeaning && (
@@ -477,6 +480,7 @@ export function Flip({
             <div className="ans">
               <Rich html={markAnswer(item, ex.answer)} />
             </div>
+            <Readings item={item} />
             {ex.reverse && <Media item={item} size="sm" />}
             {(item.notes || item.grammar) && (
               <div className="small" style={{ marginTop: 6 }}>

@@ -3,6 +3,7 @@
 // which escapes everything it outputs. KaTeX runs untrusted (no \href, \url, \html…, \includegraphics).
 import katex from 'katex';
 import { sanitizeHtml } from '@lernlab/core/cards';
+import { furiganaToRuby } from '@lernlab/core/furigana';
 import { hasMath, splitMath } from '@lernlab/core/math';
 import { stripHtml } from '@lernlab/core/text';
 
@@ -28,7 +29,7 @@ function tex(source: string, displayMode: boolean): string {
 
 /** Sanitised card HTML with its formulas rendered. Text without math is returned exactly as sanitised. */
 export function renderCardHtml(html: string): string {
-  const safe = sanitizeHtml(html);
+  const safe = furiganaToRuby(sanitizeHtml(html));
   if (!hasMath(safe)) return safe;
   // Inside a formula, the sanitiser's &lt; and any leftover safe tag (<br> from the editor) are TeX source again.
   return splitMath(safe)
