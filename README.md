@@ -14,6 +14,7 @@ Languages, AWS, medicine, physics, law, history: if you can put it on a card, Le
 - **Local and private:** no account, no cloud. Your decks and progress stay on your computer.
 - **Runs on Mac, Windows and Linux.**
 - **Opens your existing decks:** imports Anki `.apkg` packages with their review history, Quizlet-style CSV, pasted lists and live Anki.
+- **Japanese readings:** Anki-style furigana (`学生[がくせい]`) shows as small readings above the kanji, and a word's reading and a sentence's romaji show under the card. Typed answers, search and read-aloud ignore the readings.
 - **Deck gallery:** browse free community decks and install one with a click.
 - **No lock-in:** export any deck as a `.lernpack`, a CSV or an Anki `.apkg` with its media.
 - **Safe with your data:** a daily backup, restore with a preview (each backup is checked before it replaces anything), and export everything as a zip.
