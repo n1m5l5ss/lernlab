@@ -2,10 +2,13 @@
 // In web dev mode (`npm start`) it is a small HTTP call to the local dev server.
 import type { Channel, InputOf, OutputOf, Result } from '../backend/handlers';
 import { fromWire, toWire } from '../backend/wire';
+import type { UpdateState } from '../electron/update-controller';
 import i18next from './i18n';
 
 /** A downloaded update and the New and Fixed items from its GitHub Release (electron/update-policy.ts). */
 export type UpdateReady = { version: string; notes?: { added: string[]; fixed: string[] } };
+/** Where an update is, for Settings → Updates (electron/update-controller.ts). */
+export type { UpdateState };
 type Bridge = {
   invoke(channel: string, input?: unknown): Promise<Result<unknown>>;
   /** Desktop only: the data process status (electron/main.ts); unchecked strings, see data-status-logic.ts. */
@@ -18,6 +21,11 @@ type Bridge = {
     status(): Promise<UpdateReady | null>;
     install(): Promise<boolean>;
     onReady(cb: (u: UpdateReady) => void): void;
+    state(): Promise<UpdateState | null>;
+    check(): Promise<UpdateState | null>;
+    download(): Promise<UpdateState | null>;
+    /** Returns a function that stops listening. */
+    onState(cb: (s: UpdateState) => void): () => void;
   };
 };
 

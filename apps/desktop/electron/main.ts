@@ -248,6 +248,15 @@ function startSession() {
   win.webContents.executeJavaScript("location.hash = 'start'");
 }
 
+/** Help → Check for Updates…: opens Settings → Updates, which looks at once (src/UpdatePanel.tsx). */
+function checkForUpdates() {
+  if (!win) return;
+  if (win.isMinimized()) win.restore();
+  win.show();
+  win.focus();
+  win.webContents.executeJavaScript("location.hash = '#/settings/updates'");
+}
+
 function buildMenu() {
   const isMac = process.platform === 'darwin';
   Menu.setApplicationMenu(
@@ -306,7 +315,10 @@ function buildMenu() {
       { role: 'windowMenu' },
       {
         role: 'help',
-        submenu: [{ label: 'LernLab on GitHub', click: () => shell.openExternal('https://github.com/') }],
+        submenu: [
+          { label: 'Check for Updates…', click: checkForUpdates },
+          { label: 'LernLab on GitHub', click: () => shell.openExternal('https://github.com/') },
+        ],
       },
     ]),
   );
