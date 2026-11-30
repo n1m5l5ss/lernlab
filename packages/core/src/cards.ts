@@ -159,8 +159,29 @@ export function replaceClozes(text: string, to: (c: ClozeMatch) => string = (c) 
 
 const reveal = (text: string) => replaceClozes(text);
 
-/** Only the reading markup (ruby, rt, rp) of a card's HTML; every other tag is dropped. */
-const keepRuby = (html: string) => html.replace(/<(?!\/?(?:ruby|rt|rp)\b)[^>]*>/gi, '');
+const RUBY_TAG = /<(\/?)(ruby|rt|rp)\b[^>]*>/gi;
+/** Text between reading tags: every tag removed (until none is left), then any stray < or > escaped. */
+function textOnly(html: string): string {
+  let text = html;
+  for (let prev = ''; prev !== text;) {
+    prev = text;
+    text = text.replace(/<[^>]*>/g, '');
+  }
+  return text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+/**
+ * Only the reading markup of a card's HTML, as bare <ruby>, <rt> and <rp> tags (attributes dropped); every
+ * other tag is removed. Decks are untrusted, so nothing else can get through (the screen sanitises again).
+ */
+function keepRuby(html: string): string {
+  let out = '';
+  let last = 0;
+  for (const m of html.matchAll(RUBY_TAG)) {
+    out += textOnly(html.slice(last, m.index)) + `<${m[1]}${m[2]!.toLowerCase()}>`;
+    last = m.index + m[0].length;
+  }
+  return out + textOnly(html.slice(last));
+}
 
 /**
  * Anki/LernLab cloze syntax: {{c1::answer}} or {{c1::answer::hint}}. Returns the first cloze as a gap.

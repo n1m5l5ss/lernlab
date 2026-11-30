@@ -162,3 +162,12 @@ test('parseCloze keeps furigana as ruby markup next to the plain text', () => {
   assert.equal(c.afterHtml, '<ruby>学生<rt>がくせい</rt></ruby>です。');
   assert.equal(parseCloze('The {{c1::cell}} <b>divides</b>')!.beforeHtml, undefined);
 });
+
+test('parseCloze keeps only bare reading tags from untrusted decks', () => {
+  const c = parseCloze(
+    '<ruby onclick="x()">私<rt>わたし</rt></ruby><scr<b></b>ipt>alert(1)</script>{{c1::は}}<img src=x onerror=y><RUBY>学<RT>がく</RT></RUBY>',
+  )!;
+  assert.equal(c.beforeHtml, '<ruby>私<rt>わたし</rt></ruby>ipt&gt;alert(1)');
+  assert.equal(c.afterHtml, '<ruby>学<rt>がく</rt></ruby>');
+  assert.doesNotMatch(c.beforeHtml + c.afterHtml!, /<(?!\/?(ruby|rt|rp)>)/);
+});
